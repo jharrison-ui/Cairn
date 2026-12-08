@@ -4,13 +4,15 @@
 
 Cairn is not a messaging application. It is a protocol and transport layer, analogous to a VPN, that any existing application can use as its network backend.
 
+> **Status: beta / experimental.** Do not rely on Cairn as your sole means of communication in a life-safety situation. See [Status and limitations](#status-and-limitations).
+
 ---
 
 ## What it does and why it exists
 
 Existing privacy tools — Signal, Tor, WireGuard — all depend on servers or network infrastructure that sits inside a jurisdiction. That infrastructure can be compelled by secret court order, backdoored at the hardware or OS level, or simply switched off during an internet shutdown or mobile network kill-switch.
 
-Cairn removes that single point of control. There is no server to compel. The infrastructure is the devices of the people using it, communicating over Bluetooth, Wi-Fi Direct, local Wi-Fi, LoRa radio, and Tor — physical signals that cannot be centrally monitored at scale.
+Cairn removes that single point of control. No server is required. The infrastructure is the devices of the people using it, communicating over Bluetooth, Wi-Fi Direct, local Wi-Fi, and Tor (LoRa is planned, see [Status and limitations](#status-and-limitations)). An optional rendezvous server is available for discovery across different networks.
 
 **On Android** it registers as a system VPN. Every app's traffic is automatically routed through the mesh with no changes required by those apps.
 
@@ -88,7 +90,7 @@ The rendezvous server is optional — LAN and RF discovery work without it.
 1. Download **`Cairn-0.1.0.apk`** from the [latest GitHub Release](https://github.com/amoni094/Cairn/releases/latest).
 2. Enable **Install from unknown sources** in Settings → Security.
 3. Tap the APK to install.
-4. Open Cairn → tap **Connect** → allow the VPN prompt → choose a routing profile.
+4. Open Cairn → tap **Connect** → allow the VPN prompt → choose a routing profile. **Max Privacy** (the default) sends traffic only through nearby mix-capable peers, needs at least 20 distinct mix nodes, and does not fall back to the clear internet. If you are trying Cairn on your own, choose **Balanced**.
 
 F-Droid listing is in progress (see [`metadata/`](metadata/)).
 
